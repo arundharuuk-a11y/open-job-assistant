@@ -6,7 +6,7 @@ from pathlib import Path
 from matcher import analyze
 
 STATIC = Path(__file__).resolve().parent / "static"
-ROUTES = {"/": ("index.html", "text/html"), "/styles.css": ("styles.css", "text/css"), "/app.js": ("app.js", "application/javascript")}
+ROUTES = {"/": ("index.html", "text/html"), "/index.html": ("index.html", "text/html"), "/styles.css": ("styles.css", "text/css"), "/app.js": ("app.js", "application/javascript")}
 MAX_BODY = 512_000
 
 class Handler(BaseHTTPRequestHandler):
@@ -35,15 +35,16 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.local_host():
             return self.send_json(403, {"error": "Localhost access only."})
-        if self.path not in ROUTES:
+        path = self.path.partition("?")[0]
+        if path not in ROUTES:
             return self.send_json(404, {"error": "Not found."})
-        filename, content_type = ROUTES[self.path]
+        filename, content_type = ROUTES[path]
         self.send_bytes(200, (STATIC / filename).read_bytes(), content_type)
 
     def do_POST(self):
         if not self.local_host():
             return self.send_json(403, {"error": "Localhost access only."})
-        if self.path != "/api/match":
+        if self.path.partition("?")[0] != "/api/match":
             return self.send_json(404, {"error": "Not found."})
         origin = self.headers.get("Origin")
         if origin and origin != "http://" + self.headers.get("Host", ""):
