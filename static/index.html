@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Job Assistant</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">OJ</span><span>Open Job Assistant</span></div><span class="privacy"><span class="dot"></span> Local workspace</span></header>
+  <main>
+    <div class="intro"><div><p class="eyebrow">APPLICATION WORKSPACE</p><h1>Plan your next move.</h1><p>Compare a CV with a vacancy and manage applications in one place.</p></div><button type="button" id="sample" class="secondary">Load fictional example</button></div>
+    <section class="stats" aria-label="Application summary">
+      <article><span>Saved jobs</span><strong id="count">0</strong></article>
+      <article><span>Applied</span><strong id="applied-count">0</strong></article>
+      <article><span>Interviews</span><strong id="interview-count">0</strong></article>
+    </section>
+    <div class="columns">
+      <section class="panel">
+        <div class="panel-head"><h2>Compare a vacancy</h2><p>Paste or upload a plain-text CV. The CV is not saved.</p></div>
+        <form id="match-form">
+          <label for="cv">Your CV</label>
+          <div class="upload"><input type="file" id="cv-file" accept=".txt,text/plain" aria-label="Upload a plain-text CV"><small>Text (.txt), up to 256 KB</small></div>
+          <textarea id="cv" rows="6" maxlength="100000" placeholder="Paste experience and skills…" required></textarea>
+          <div class="field-pair"><div><label for="job-title">Job title</label><input type="text" id="job-title" maxlength="160" placeholder="HR Assistant" required></div><div><label for="employer">Employer</label><input type="text" id="employer" maxlength="160" placeholder="Organisation" required></div></div>
+          <label for="description">Job description</label>
+          <textarea id="description" rows="7" maxlength="100000" placeholder="Paste the vacancy requirements and sponsorship wording…" required></textarea>
+          <div class="actions"><button type="submit" id="analyze">Compare CV</button><button type="button" class="secondary" id="clear-cv">Clear CV</button></div>
+          <p id="form-message" class="feedback" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="panel result-panel">
+        <div class="panel-head"><h2>Match insights</h2><p>Keyword signals, not an ATS score or prediction.</p></div>
+        <div id="empty-result" class="empty"><div class="empty-icon" aria-hidden="true">◎</div><h3>Ready to compare</h3><p>Enter your CV and a vacancy to see skills and sponsorship wording.</p></div>
+        <div id="result" hidden>
+          <div class="score"><strong id="match-score">—</strong><span>recognized skill overlap</span><progress id="score-bar" max="100" value="0"></progress><small id="score-detail"></small></div>
+          <h3>Matched signals</h3><ul id="matched" class="tags"></ul>
+          <h3>Skills to check</h3><ul id="missing" class="tags missing"></ul><small>Only add a skill to your CV if you genuinely have it. The matcher may miss context or negation.</small>
+          <div class="sponsor"><h3>Sponsorship wording</h3><strong id="sponsor-status"></strong><ul id="evidence"></ul><small>Text clues only; verify eligibility and the actual vacancy with the employer. This does not confirm sponsorship.</small></div>
+          <button type="button" id="save-job" class="wide">Save to tracker</button>
+        </div>
+      </section>
+    </div>
+    <section class="panel tracker">
+      <div class="tracker-head"><div><h2>Application tracker</h2><p>Saved job details stay in this browser. CV text is never stored here.</p></div><div class="actions"><button id="export" class="secondary">Export JSON</button><button id="clear-jobs" class="danger">Clear tracker</button></div></div>
+      <div id="tracker-empty" class="empty compact">No saved applications. Compare a vacancy to get started.</div>
+      <div class="table-wrap"><table id="job-table" hidden><thead><tr><th scope="col">Job / employer</th><th scope="col">Overlap</th><th scope="col">Sponsorship</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead><tbody id="jobs"></tbody></table></div>
+      <p id="tracker-message" role="status" class="feedback"></p>
+    </section>
+    <footer>Open-source MVP · No external AI or job-board requests · No automatic applications</footer>
+  </main>
+</body></html>
