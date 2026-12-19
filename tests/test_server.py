@@ -35,6 +35,12 @@ class LocalServerTests(unittest.TestCase):
         self.assertEqual(self.request("GET", "/app.js")[0], 200)
         self.assertEqual(self.request("GET", "/styles.css")[0], 200)
 
+    def test_url_query_and_index_alias(self):
+        for path in ("/?source=link", "/index.html", "/index.html?source=link", "/app.js?version=1"):
+            with self.subTest(path=path):
+                self.assertEqual(self.request("GET", path)[0], 200)
+        self.assertEqual(self.request("GET", "/matcher.py?source=link")[0], 404)
+
     def test_no_arbitrary_file_access(self):
         self.assertEqual(self.request("GET", "/matcher.py")[0], 404)
 
